@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Lab · ECMD Lab — Penn State</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">ECMD</span>
+        <span>ECMD Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="lab.html" class="is-current">Interactive Lab</a>
+        <a href="news.html">News</a>
+        <a href="join.html" class="nav-cta">Join Us</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html">Home</a>
+      <a href="people.html">People</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="lab.html">Interactive Lab</a>
+      <a href="news.html">News</a>
+      <a href="join.html">Join Us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-banner">
+      <div class="container">
+        <h1>Thermoelectric Power &amp; ZT Explorer</h1>
+        <p>Adjust hot/cold boundary temperatures and material systems to explore Carnot limits and thermoelectric conversion efficiency.</p>
+      </div>
+    </section>
+
+    <section class="band-warm">
+      <div class="container">
+        <div class="lab-grid">
+          <div class="lab-canvas-wrap">
+            <div class="lab-canvas-header">
+              <span>P-TYPE / N-TYPE COUPLE</span>
+              <span class="muted" id="labMaterialBadge">Half-Heusler (High-Entropy)</span>
+            </div>
+            <canvas id="teCanvas" width="640" height="300"></canvas>
+            <div class="lab-canvas-header" style="margin-top:0.85rem;">
+              <span>EFFICIENCY η(%) VS. ΔT</span>
+              <span class="muted">Ideal TE vs. Carnot reference</span>
+            </div>
+            <canvas id="curveCanvas" width="640" height="150"></canvas>
+          </div>
+
+          <div class="lab-controls-card">
+            <div class="readout-grid">
+              <div class="readout">
+                <span class="readout-label">ΔT Gradient</span>
+                <span class="readout-val" id="outDeltaT">400 K</span>
+              </div>
+              <div class="readout">
+                <span class="readout-label">Avg ZT</span>
+                <span class="readout-val accent" id="outZT">1.35</span>
+              </div>
+              <div class="readout">
+                <span class="readout-label">TE Efficiency η</span>
+                <span class="readout-val" id="outEff">14.2%</span>
+              </div>
+              <div class="readout">
+                <span class="readout-label">Carnot Limit</span>
+                <span class="readout-val" id="outCarnot">57.1%</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="materialSelect" class="control-label"><span>Material system</span></label>
+              <select id="materialSelect" class="control-select">
+                <option value="hehh">Half-Heusler (High-Entropy · High Temp)</option>
+                <option value="bisbte">BiSbTe Nanocomposite (Near-Room Temp)</option>
+                <option value="cascade">Skutterudite / Half-Heusler Cascade</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="hotTempSlider">Hot-side temperature (T<sub>h</sub>)</label>
+                <span id="hotTempVal">700 K</span>
+              </div>
+              <input id="hotTempSlider" type="range" min="350" max="950" step="10" value="700" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="coldTempSlider">Cold-side temperature (T<sub>c</sub>)</label>
+                <span id="coldTempVal">300 K</span>
+              </div>
+              <input id="coldTempSlider" type="range" min="280" max="420" step="5" value="300" />
+            </div>
+
+            <button class="btn btn-gold btn-sm" id="resetLabBtn" type="button">Reset defaults</button>
+            <span class="formula-note">η = (ΔT/T<sub>h</sub>) · [√(1+ZT)−1] / [√(1+ZT)+T<sub>c</sub>/T<sub>h</sub>]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="back-top-wrap">
+    <a href="#top" class="back-top" aria-label="Back to top">↑</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-left">
+        <strong>Penn State University</strong>
+        <span>Dept. of Materials Science &amp; Engineering · Steidle Building</span>
+      </div>
+      <div class="footer-center">
+        <div class="footer-icons">
+          <a href="mailto:bup346@psu.edu" aria-label="Email PI">@</a>
+          <a href="https://sites.psu.edu/ecmd/publications/" target="_blank" rel="noopener" aria-label="Google Scholar">GS</a>
+        </div>
+        <p class="footer-copy">© 2026 ECMD Lab · All rights reserved.</p>
+      </div>
+      <div class="footer-right">
+        <span class="footer-mark">ECMD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
